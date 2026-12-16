@@ -79,7 +79,7 @@ export function LeftWritingPage({
   return (
     <section
       aria-label="Handwritten Diary Writing Page"
-      className="relative flex-1 min-w-0 bg-[#FDFBF7] left-page-crease flex flex-col min-h-[680px] lg:min-h-[800px]"
+      className="relative flex-1 min-w-0 bg-[#FAF8F5] left-page-crease flex flex-col min-h-[680px] lg:min-h-[800px]"
     >
       {/* Top Physical Paper Bookmark Tabs (Hijo / Aaja / Bholi) */}
       <div className="flex items-end justify-between gap-2 px-4 sm:px-6 pt-4 pb-0 border-b border-[#E5DEC9] bg-[#FAF6EC]/85">
@@ -294,7 +294,7 @@ export function LeftWritingPage({
           type="button"
           onClick={onCheckAndSave}
           disabled={isAnalyzing || draftText.trim().length < 3}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2E6F40] hover:bg-[#245933] disabled:bg-[#A69B8A] disabled:cursor-not-allowed text-[#FDFBF7] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-md transition active:scale-[0.99] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4D6252] hover:bg-[#3B4E40] disabled:bg-[#A6AEA8] disabled:cursor-not-allowed text-[#FAF8F5] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-md transition active:scale-[0.99] cursor-pointer"
         >
           {isAnalyzing ? (
             <>

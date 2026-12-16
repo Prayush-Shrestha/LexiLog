@@ -6,6 +6,7 @@ import type {
   BackendStatus,
   JournalEntry,
   PurposeMode,
+  ThemeMode,
   WordBankItem,
 } from "@/types/journal";
 
@@ -15,6 +16,7 @@ const API_BASE = (
 
 const KEYS = {
   purpose: "lexilog_purpose_v1",
+  theme: "lexilog_theme_v1",
   entries: "lexilog_entries_v1",
   wordBank: "lexilog_wordbank_v1",
   apiKey: "lexilog_gemini_api_key",
@@ -42,6 +44,25 @@ export function saveLocalPurpose(mode: PurposeMode): void {
   if (!hasStorage()) return;
   try {
     window.localStorage.setItem(KEYS.purpose, mode);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadLocalTheme(): ThemeMode {
+  if (!hasStorage()) return "sage";
+  try {
+    const raw = window.localStorage.getItem(KEYS.theme);
+    return raw === "midnight" ? "midnight" : "sage";
+  } catch {
+    return "sage";
+  }
+}
+
+export function saveLocalTheme(theme: ThemeMode): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.setItem(KEYS.theme, theme);
   } catch {
     // ignore storage errors
   }

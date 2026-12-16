@@ -15,15 +15,18 @@ import {
   PURPOSE_CONFIGS,
   type BackendStatus,
   type PurposeMode,
+  type ThemeMode,
 } from "@/types/journal";
 
 interface NotebookHeaderProps {
+  themeMode: ThemeMode;
   purposeMode: PurposeMode;
   streak: number;
   wordBankCount: number;
   hasCustomKey: boolean;
   isNotebookClosed: boolean;
   backendStatus: BackendStatus;
+  onToggleTheme: () => void;
   onToggleNotebookClosed: () => void;
   onOpenPurposeModal: () => void;
   onOpenWordBank: () => void;
@@ -31,18 +34,25 @@ interface NotebookHeaderProps {
 }
 
 export function NotebookHeader({
+  themeMode,
   purposeMode,
   streak,
   wordBankCount,
   hasCustomKey,
   isNotebookClosed,
   backendStatus,
+  onToggleTheme,
   onToggleNotebookClosed,
   onOpenPurposeModal,
   onOpenWordBank,
   onOpenSettings,
 }: NotebookHeaderProps) {
   const purpose = PURPOSE_CONFIGS[purposeMode];
+  const isMidnight = themeMode === "midnight";
+
+  const pillSurface = isMidnight
+    ? "bg-[#241F1B] border-[#4A3B23] text-[#F6EFE0] hover:bg-[#2F2823]"
+    : "bg-[#FAF8F5] border-[#CFD7D1] text-[#2B2B28] hover:bg-[#F0EFEA]";
 
   return (
     <header
@@ -50,14 +60,24 @@ export function NotebookHeader({
         isNotebookClosed ? "pt-3 pb-1.5" : "pt-5 pb-3"
       }`}
     >
-      {/* Brand Title (minimal when closed, full purpose badge when open) */}
+      {/* Brand Title */}
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="h-9 w-9 rounded-xl bg-[#26231F] text-[#FDFBF7] flex items-center justify-center shadow-sm ring-2 ring-[#FDFBF7]/60">
+        <div
+          className={`h-9 w-9 rounded-xl flex items-center justify-center shadow-sm ring-2 ${
+            isMidnight
+              ? "bg-[#D4AF37] text-[#1C1917] ring-[#4A3B23]"
+              : "bg-[#4D6252] text-[#FAF8F5] ring-[#FAF8F5]/70"
+          }`}
+        >
           <BookOpen className="w-4 h-4" />
         </div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#26231F] leading-none">
+            <h1
+              className={`font-serif text-xl sm:text-2xl font-bold tracking-tight leading-none ${
+                isMidnight ? "text-[#FAF8F5]" : "text-[#2B2B28]"
+              }`}
+            >
               LexiLog
             </h1>
             {!isNotebookClosed && (
@@ -73,20 +93,30 @@ export function NotebookHeader({
             )}
           </div>
           {!isNotebookClosed && (
-            <p className="text-xs text-[#6B5E4B] mt-0.5">{purpose.tagline}</p>
+            <p
+              className={`text-xs mt-0.5 ${
+                isMidnight ? "text-[#C9BDA6]" : "text-[#58635B]"
+              }`}
+            >
+              {purpose.tagline}
+            </p>
           )}
         </div>
       </div>
 
-      {/* Right Desk Controls (hide redundant streak & open button when closed) */}
+      {/* Right Desk Controls */}
       <div className="flex flex-wrap items-center gap-2">
         {!isNotebookClosed && (
           <>
             <div
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#FDFBF7] border border-[#D4C7B0] px-3 py-1.5 text-xs font-medium text-[#26231F] shadow-xs"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium shadow-xs ${
+                isMidnight
+                  ? "bg-[#241F1B] border-[#4A3B23] text-[#F6EFE0]"
+                  : "bg-[#FAF8F5] border-[#CFD7D1] text-[#2B2B28]"
+              }`}
               title="Consecutive days written"
             >
-              <Flame className="w-3.5 h-3.5 text-[#E07A5F] fill-[#E07A5F]/20" />
+              <Flame className="w-3.5 h-3.5 text-[#D96B55] fill-[#D96B55]/20" />
               <span>
                 <strong className="font-semibold">{streak}</strong>-day streak
               </span>
@@ -95,14 +125,32 @@ export function NotebookHeader({
             <button
               type="button"
               onClick={onToggleNotebookClosed}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border bg-[#FDFBF7] text-[#26231F] border-[#D4C7B0] hover:bg-[#F3EBDA] shadow-xs transition cursor-pointer"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border shadow-xs transition cursor-pointer ${pillSurface}`}
               title="Close notebook cover"
             >
-              <Book className="w-3.5 h-3.5 text-[#7A6A53]" />
+              <Book
+                className={`w-3.5 h-3.5 ${
+                  isMidnight ? "text-[#D4AF37]" : "text-[#4D6252]"
+                }`}
+              />
               <span>Close Notebook</span>
             </button>
           </>
         )}
+
+        {/* Discrete Theme Toggle: Botanical Sage Linen vs Midnight Leather & Gold */}
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-xs transition cursor-pointer ${
+            isMidnight
+              ? "bg-[#241F1B] border-[#D4AF37]/60 text-[#F3D578] hover:bg-[#2F2823]"
+              : "bg-[#FAF8F5] border-[#B8C4BC] text-[#384A3C] hover:bg-[#EEF2EF]"
+          }`}
+          title="Switch notebook cover & desk theme"
+        >
+          <span>{isMidnight ? "Midnight Leather 🌙" : "Sage Linen 🌿"}</span>
+        </button>
 
         {/* My Word Bank Drawer Toggle */}
         <button
@@ -119,8 +167,12 @@ export function NotebookHeader({
         <div
           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium shadow-xs ${
             backendStatus === "online"
-              ? "bg-[#2E6F40]/10 border-[#2E6F40]/35 text-[#2E6F40]"
-              : "bg-[#FDFBF7] border-[#D4C7B0] text-[#7A6A53]"
+              ? isMidnight
+                ? "bg-[#1E2E23] border-[#3C6E4C] text-[#9EE0B2]"
+                : "bg-[#2E6F40]/10 border-[#2E6F40]/35 text-[#2E6F40]"
+              : isMidnight
+                ? "bg-[#241F1B] border-[#4A3B23] text-[#C9BDA6]"
+                : "bg-[#FAF8F5] border-[#CFD7D1] text-[#667069]"
           }`}
           title={
             backendStatus === "online"
@@ -130,12 +182,12 @@ export function NotebookHeader({
         >
           {backendStatus === "online" ? (
             <>
-              <Server className="w-3.5 h-3.5 text-[#2E6F40]" />
+              <Server className="w-3.5 h-3.5" />
               <span className="hidden md:inline font-semibold">API Online</span>
             </>
           ) : (
             <>
-              <ServerOff className="w-3.5 h-3.5 text-[#8B7D68]" />
+              <ServerOff className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Local Fallback</span>
             </>
           )}
@@ -145,19 +197,31 @@ export function NotebookHeader({
         <button
           type="button"
           onClick={onOpenSettings}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#FDFBF7] hover:bg-[#FAF4E8] border border-[#D4C7B0] px-3 py-1.5 text-xs font-medium text-[#26231F] shadow-xs transition cursor-pointer"
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium shadow-xs transition cursor-pointer ${pillSurface}`}
           title="Configure custom Gemini API key"
         >
           {hasCustomKey ? (
             <>
-              <Sparkles className="w-3.5 h-3.5 text-[#2E6F40]" />
-              <span className="hidden sm:inline text-[#2E6F40] font-semibold">
+              <Sparkles
+                className={`w-3.5 h-3.5 ${
+                  isMidnight ? "text-[#D4AF37]" : "text-[#2E6F40]"
+                }`}
+              />
+              <span
+                className={`hidden sm:inline font-semibold ${
+                  isMidnight ? "text-[#F3D578]" : "text-[#2E6F40]"
+                }`}
+              >
                 Gemini Active
               </span>
             </>
           ) : (
             <>
-              <KeyRound className="w-3.5 h-3.5 text-[#7A6A53]" />
+              <KeyRound
+                className={`w-3.5 h-3.5 ${
+                  isMidnight ? "text-[#C9BDA6]" : "text-[#5E6A62]"
+                }`}
+              />
               <span className="hidden sm:inline">API Key</span>
             </>
           )}

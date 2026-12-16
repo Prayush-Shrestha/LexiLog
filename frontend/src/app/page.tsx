@@ -14,10 +14,12 @@ import {
   deleteWordBankRequest,
   fetchInitialWorkspace,
   loadLocalApiKey,
+  loadLocalTheme,
   patchWordBankRequest,
   saveEntryRequest,
   saveLocalApiKey,
   saveLocalPurpose,
+  saveLocalTheme,
 } from "@/lib/apiClient";
 import {
   calculateStreak,
@@ -35,6 +37,7 @@ import type {
   BackendStatus,
   JournalEntry,
   PurposeMode,
+  ThemeMode,
   VocabUpgrade,
   WordBankItem,
 } from "@/types/journal";
@@ -43,6 +46,7 @@ export default function LexiLogPage() {
   const [hydrated, setHydrated] = useState(false);
   const [backendStatus, setBackendStatus] = useState<BackendStatus>("checking");
 
+  const [themeMode, setThemeMode] = useState<ThemeMode>("sage");
   const [purposeMode, setPurposeMode] = useState<PurposeMode>("journal");
   const [isPurposeModalOpen, setIsPurposeModalOpen] = useState(false);
 
@@ -70,6 +74,7 @@ export default function LexiLogPage() {
     let active = true;
     const today = getTodayKey();
     setCustomApiKey(loadLocalApiKey());
+    setThemeMode(loadLocalTheme());
 
     void fetchInitialWorkspace().then((data) => {
       if (!active) return;
@@ -86,6 +91,14 @@ export default function LexiLogPage() {
     return () => {
       active = false;
     };
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setThemeMode((prev) => {
+      const next: ThemeMode = prev === "sage" ? "midnight" : "sage";
+      saveLocalTheme(next);
+      return next;
+    });
   }, []);
 
   const handleOpenNotebook = useCallback(() => {
@@ -327,11 +340,10 @@ export default function LexiLogPage() {
   ]);
 
   const allEntriesList = useMemo(() => Object.values(entries), [entries]);
-  const latestScore = useMemo(() => {
-    const sorted = [...allEntriesList].sort((a, b) =>
-      b.date.localeCompare(a.date)
-    );
-    return sorted[0]?.scores.overall ?? null;
+  const averageScore = useMemo(() => {
+    if (allEntriesList.length === 0) return null;
+    const sum = allEntriesList.reduce((acc, e) => acc + e.scores.overall, 0);
+    return Math.round(sum / allEntriesList.length);
   }, [allEntriesList]);
   const streak = useMemo(() => calculateStreak(entries), [entries]);
   const wordCount = useMemo(() => countWords(draftText), [draftText]);
@@ -340,8 +352,12 @@ export default function LexiLogPage() {
 
   if (!hydrated || !selectedDate) {
     return (
-      <div className="min-h-screen desk-surface flex items-center justify-center p-6">
-        <div className="rounded-2xl bg-[#FDFBF7] border border-[#D4C7B0] px-6 py-4 shadow-md text-sm font-serif text-[#5E5240]">
+      <div
+        className={`min-h-screen flex items-center justify-center p-6 ${
+          themeMode === "midnight" ? "desk-midnight" : "desk-sage"
+        }`}
+      >
+        <div className="rounded-2xl bg-[#FAF8F5] border border-[#CFD7D1] px-6 py-4 shadow-md text-sm font-serif text-[#4D6252]">
           Preparing your LexiLog spiral notebook...
         </div>
       </div>
@@ -349,14 +365,20 @@ export default function LexiLogPage() {
   }
 
   return (
-    <div className="min-h-screen desk-surface flex flex-col">
+    <div
+      className={`min-h-screen flex flex-col transition-colors duration-300 ${
+        themeMode === "midnight" ? "desk-midnight" : "desk-sage"
+      }`}
+    >
       <NotebookHeader
+        themeMode={themeMode}
         purposeMode={purposeMode}
         streak={streak}
         wordBankCount={wordBank.length}
         hasCustomKey={Boolean(customApiKey.trim())}
         isNotebookClosed={!isNotebookOpen}
         backendStatus={backendStatus}
+        onToggleTheme={handleToggleTheme}
         onToggleNotebookClosed={
           isNotebookOpen ? handleCloseNotebook : handleOpenNotebook
         }
@@ -367,11 +389,12 @@ export default function LexiLogPage() {
 
       {!isNotebookOpen ? (
         <ClosedNotebookCover
+          themeMode={themeMode}
           purposeMode={purposeMode}
           streak={streak}
           totalPages={allEntriesList.length}
           wordBankCount={wordBank.length}
-          latestScore={latestScore}
+          averageScore={averageScore}
           isFlippingOpen={isFlippingOpen}
           onSelectPurpose={handleSelectPurposeMode}
           onOpenNotebook={handleOpenNotebook}
@@ -379,6 +402,7 @@ export default function LexiLogPage() {
       ) : (
         <>
           <NotebookSpread
+            themeMode={themeMode}
             purposeMode={purposeMode}
             selectedDate={selectedDate}
             flipKey={flipKey}

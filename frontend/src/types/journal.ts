@@ -1,5 +1,7 @@
 export type PurposeMode = "journal" | "business" | "study";
 
+export type ThemeMode = "sage" | "midnight";
+
 export type BackendStatus = "checking" | "online" | "offline";
 
 export interface ScoreBreakdown {
