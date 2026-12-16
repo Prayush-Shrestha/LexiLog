@@ -156,13 +156,22 @@ def _sanitize_gemini_json(
     )
 
 
+def _is_placeholder_key(key: str) -> bool:
+    lowered = key.strip().lower()
+    return (
+        not lowered
+        or lowered in {"your_key_here", "your_api_key_here", "your_gemini_api_key_here"}
+        or lowered.startswith("your_")
+    )
+
+
 def analyze_with_gemini_or_fallback(
     payload: AnalyzeRequest,
     header_api_key: Optional[str] = None,
 ) -> AnalyzeResponse:
     api_key = (header_api_key or "").strip() or os.getenv("GEMINI_API_KEY", "").strip()
 
-    if not api_key or api_key == "your_key_here":
+    if _is_placeholder_key(api_key):
         return analyze_offline(
             raw_text=payload.rawText,
             purpose_mode=payload.purposeMode,
