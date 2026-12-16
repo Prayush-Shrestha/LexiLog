@@ -1,13 +1,13 @@
 "use client";
 
 import {
+  ArrowRight,
   BookHeart,
   BookOpen,
   Briefcase,
   Check,
   Flame,
   GraduationCap,
-  Sparkles,
 } from "lucide-react";
 import { PURPOSE_CONFIGS, type PurposeMode } from "@/types/journal";
 
@@ -22,7 +22,7 @@ interface ClosedNotebookCoverProps {
   onOpenNotebook: () => void;
 }
 
-const COVER_RINGS = 14;
+const COVER_RINGS = 12;
 const MODES: PurposeMode[] = ["journal", "business", "study"];
 
 function PurposeIcon({ mode }: { mode: PurposeMode }) {
@@ -44,16 +44,16 @@ export function ClosedNotebookCover({
   const activePurpose = PURPOSE_CONFIGS[purposeMode];
 
   return (
-    <main className="flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 book-stage">
+    <main className="flex-1 flex flex-col items-center justify-center px-4 py-2 sm:py-4 book-stage">
       <div
-        className={`notebook-close-animate relative w-full max-w-[490px] flex items-stretch ${
+        className={`notebook-close-animate relative w-full max-w-[540px] max-h-[calc(100vh-88px)] flex items-stretch ${
           isFlippingOpen ? "cover-flipping-out" : ""
         }`}
       >
-        {/* Left-Edge Metallic Spiral Wire Binding (14 rings) */}
+        {/* Left-Edge Metallic Spiral Wire Binding */}
         <div
           aria-hidden="true"
-          className="relative z-20 -mr-4 flex flex-col justify-between py-7 select-none"
+          className="relative z-20 -mr-4 flex flex-col justify-between py-6 select-none"
         >
           {Array.from({ length: COVER_RINGS }).map((_, idx) => (
             <div key={idx} className="relative flex items-center h-5">
@@ -77,39 +77,37 @@ export function ClosedNotebookCover({
             }
           }}
           aria-label="Open LexiLog spiral notebook"
-          className="group relative flex-1 min-h-[560px] sm:min-h-[600px] rounded-r-[22px] rounded-l-[8px] kraft-cover-surface text-[#26231F] pl-10 pr-12 py-8 flex flex-col justify-between cursor-pointer transition-transform duration-300 hover:-translate-y-1 closed-book-pages-edge border border-[#A99272]"
+          className="group relative flex-1 rounded-r-[20px] rounded-l-[8px] kraft-cover-surface text-[#26231F] pl-9 pr-14 sm:pr-16 py-5 sm:py-6 flex flex-col justify-between gap-4 cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 closed-book-pages-edge border border-[#A99272]"
         >
           {/* Subtle Stitched Kraft Border */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-3.5 rounded-r-[16px] rounded-l-[4px] border border-dashed border-[#5C4033]/35"
+            className="pointer-events-none absolute inset-3 rounded-r-[14px] rounded-l-[4px] border border-dashed border-[#5C4033]/35"
           />
 
-          {/* Vertical Dark-Brown Elastic Closure Band (#3E2723) */}
+          {/* Vertical Dark-Brown Elastic Closure Band positioned cleanly at right-5 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 bottom-0 right-7 w-5 bg-gradient-to-r from-[#2D1B18] via-[#3E2723] to-[#261613] shadow-[0_0_10px_rgba(38,22,19,0.45)] border-x border-[#5C4033]/50"
+            className="pointer-events-none absolute top-0 bottom-0 right-5 w-4 bg-gradient-to-r from-[#2D1B18] via-[#3E2723] to-[#261613] shadow-[0_0_8px_rgba(38,22,19,0.42)] border-x border-[#5C4033]/50"
           />
 
-          {/* Hanging String Paper Tag attached to the Elastic Band */}
+          {/* Hanging String Paper Tag attached cleanly over the Elastic Band */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-7 right-2 z-20 flex flex-col items-center"
+            className="pointer-events-none absolute top-4 right-1 z-20 flex flex-col items-center"
           >
-            {/* Twine string */}
-            <div className="w-[1.5px] h-7 bg-[#6D4C41] rotate-6 origin-top" />
-            {/* Kraft Paper Tag */}
-            <div className="w-[74px] rounded-md bg-[#FDFBF7] border border-[#BFA888] shadow-md px-2 py-2 text-center rotate-3">
-              <div className="mx-auto mb-1 w-2 h-2 rounded-full bg-[#C8B598] ring-1 ring-[#8C7456]" />
-              <div className="text-[11px] font-bold text-[#26231F] inline-flex items-center justify-center gap-0.5 leading-none">
-                <Flame className="w-3 h-3 text-[#E07A5F]" />
+            <div className="w-[1.5px] h-5 bg-[#6D4C41] rotate-6 origin-top" />
+            <div className="w-[62px] rounded-md bg-[#FDFBF7] border border-[#BFA888] shadow-md px-1.5 py-1.5 text-center rotate-2">
+              <div className="mx-auto mb-1 w-1.5 h-1.5 rounded-full bg-[#C8B598] ring-1 ring-[#8C7456]" />
+              <div className="text-[10px] font-bold text-[#26231F] inline-flex items-center justify-center gap-0.5 leading-none">
+                <Flame className="w-2.5 h-2.5 text-[#E07A5F]" />
                 {streak}d
               </div>
               <div className="text-[9px] text-[#7A6A53] mt-0.5 leading-tight">
-                {totalPages} pages
+                {totalPages} pgs
               </div>
               {latestScore !== null && (
-                <div className="mt-1 pt-1 border-t border-[#E5DEC9] font-hand text-[13px] text-[#2E6F40] leading-none">
+                <div className="mt-1 pt-0.5 border-t border-[#E5DEC9] font-hand text-[12px] text-[#2E6F40] leading-none">
                   {latestScore}/100
                 </div>
               )}
@@ -119,36 +117,39 @@ export function ClosedNotebookCover({
           {/* Colored Ribbon Bookmark peeking from bottom */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 right-16 w-4 h-10 rounded-b-sm shadow-md opacity-95"
+            className="pointer-events-none absolute -bottom-1.5 right-14 w-3.5 h-8 rounded-b-sm shadow-md opacity-95"
             style={{ backgroundColor: activePurpose.coverAccent }}
           />
 
           {/* Top Stitched Cream Title Sticker */}
-          <div className="relative z-10 mr-8 rounded-xl bg-[#FDFBF7] border-2 border-[#BFA98A] px-5 py-4 shadow-[0_6px_16px_rgba(62,39,35,0.16)] -rotate-[0.6deg] group-hover:rotate-0 transition-transform duration-300">
+          <div className="relative z-10 mr-4 rounded-xl bg-[#FDFBF7] border-2 border-[#BFA98A] px-4 py-3 shadow-[0_5px_14px_rgba(62,39,35,0.15)] -rotate-[0.5deg] group-hover:rotate-0 transition-transform duration-300">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-1.5 rounded-lg border border-dashed border-[#D4C2A8]"
             />
             <div className="relative">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A7254]">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A7254]">
                 Spiral English Notebook
               </span>
-              <h2 className="mt-1 font-serif text-3xl sm:text-[34px] font-bold tracking-tight text-[#26231F] leading-none">
+              <h2 className="mt-0.5 font-serif text-2xl sm:text-[30px] font-bold tracking-tight text-[#26231F] leading-none">
                 LexiLog
               </h2>
-              <p className="mt-1.5 font-hand text-[17px] text-[#5C4033] leading-snug">
+              <p className="mt-1 font-hand text-[16px] text-[#5C4033] leading-tight">
                 Daily English Diary &amp; Progress Tracker
               </p>
             </div>
           </div>
 
-          {/* Stamped Purpose Mode Selector Directly on Cover */}
+          {/* Stamped Purpose Mode Selector (cleanly padded left of the elastic strap, zero text truncation) */}
           <div
-            className="relative z-10 my-5 mr-8 space-y-2"
+            className="relative z-10 pr-2 space-y-2"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4E3629]">
-              Notebook Purpose Stamp
+            <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.15em] text-[#4E3629]">
+              <span>Notebook Purpose Stamp</span>
+              <span className="font-medium normal-case tracking-normal text-[#5C4033]">
+                {wordBankCount} saved words
+              </span>
             </div>
 
             <div className="grid grid-cols-1 gap-2">
@@ -161,10 +162,10 @@ export function ClosedNotebookCover({
                     key={mode}
                     type="button"
                     onClick={() => onSelectPurpose(mode)}
-                    className={`w-full text-left rounded-xl border-2 px-3.5 py-2.5 flex items-center justify-between gap-2 transition cursor-pointer ${
+                    className={`w-full text-left rounded-xl border-2 px-3 py-2 flex items-center justify-between gap-2.5 transition cursor-pointer ${
                       isSelected
                         ? "bg-[#FDFBF7] border-[#3E2723] shadow-sm"
-                        : "bg-[#FDFBF7]/55 border-[#9E8668]/65 hover:bg-[#FDFBF7]/85"
+                        : "bg-[#FDFBF7]/65 border-[#9E8668]/65 hover:bg-[#FDFBF7]/90"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -178,7 +179,7 @@ export function ClosedNotebookCover({
                         <div className="text-xs font-bold text-[#26231F] leading-tight">
                           {cfg.shortLabel}
                         </div>
-                        <div className="text-[11px] text-[#5E5240] truncate">
+                        <div className="text-[11px] leading-snug text-[#5E5240] mt-0.5">
                           {cfg.tagline}
                         </div>
                       </div>
@@ -196,24 +197,23 @@ export function ClosedNotebookCover({
             </div>
           </div>
 
-          {/* Bottom Open CTA Bar */}
-          <div className="relative z-10 mr-8 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#5C4033]/20">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3E2723]">
-              <Sparkles className="w-3.5 h-3.5 text-[#5C4033]" />
-              {wordBankCount} saved words
-            </span>
-
-            <span className="inline-flex items-center gap-2 rounded-xl bg-[#3E2723] group-hover:bg-[#26231F] text-[#FDFBF7] px-4 py-2.5 text-xs font-semibold shadow-md transition-colors">
+          {/* Prominent Primary "Open Notebook →" CTA directly on the cover */}
+          <div className="relative z-10 pr-2 pt-1">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenNotebook();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#3E2723] hover:bg-[#26231F] text-[#FDFBF7] px-4 py-2.5 text-sm font-semibold shadow-md transition active:scale-[0.99] cursor-pointer"
+            >
               <BookOpen className="w-4 h-4 text-[#FEF08A]" />
-              Open Notebook
-            </span>
+              <span>Open Notebook</span>
+              <ArrowRight className="w-4 h-4 text-[#FEF08A] transition-transform group-hover:translate-x-0.5" />
+            </button>
           </div>
         </div>
       </div>
-
-      <p className="mt-5 text-xs text-[#5E5240]">
-        Click the cover or elastic band to flip open your notebook.
-      </p>
     </main>
   );
 }
